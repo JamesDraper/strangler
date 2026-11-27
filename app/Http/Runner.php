@@ -8,9 +8,6 @@ use Psr\Http\Server\RequestHandlerInterface as Handler;
 use Laminas\HttpHandlerRunner\Emitter\SapiStreamEmitter;
 use Laminas\Diactoros\ServerRequestFactory;
 
-/**
- * @internal
- */
 class Runner
 {
     public function run(Handler $handler): void
