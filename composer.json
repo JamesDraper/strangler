@@ -27,6 +27,11 @@
         "friendsofphp/php-cs-fixer": "^3.95"
     },
     "scripts": {
+        "test": [
+            "@phpunit",
+            "@phpstan",
+            "@php-cs-fixer"
+        ],
         "phpunit": "phpunit",
         "phpstan": "phpstan analyze",
         "php-cs-fixer": "php-cs-fixer fix -v --diff --dry-run"
