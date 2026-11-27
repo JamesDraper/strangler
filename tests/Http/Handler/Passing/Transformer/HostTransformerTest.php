@@ -60,7 +60,7 @@ final class HostTransformerTest extends TestCase
     }
 
     /**
-     * @param array<string, string> $headers
+     * @param array<non-empty-string, string> $headers
      */
     private function createRequest(string $uri, array $headers = [], string $method = 'GET'): ServerRequest
     {
