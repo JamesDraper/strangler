@@ -6,15 +6,13 @@ namespace App\Http\Handler\Passing\Client;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Message\ResponseInterface as Response;
 
-use GuzzleHttp\Client as GuzzleClient;
-
 final class GuzzleClient implements Client
 {
-    private readonly GuzzleClient $client;
+    private readonly \GuzzleHttp\Client $client;
 
     public function __construct()
     {
-        $this->client = new GuzzleClient();
+        $this->client = new \GuzzleHttp\Client();
     }
 
     public function send(Request $request): Response
