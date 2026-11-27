@@ -8,6 +8,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Server\MiddlewareInterface as Middleware;
 use Psr\Http\Message\ResponseInterface as Response;
 
+use function array_values;
 use function array_shift;
 
 final class PipelineHandler implements Handler
@@ -21,7 +22,7 @@ final class PipelineHandler implements Handler
 
     public function __construct(Handler $handler, Middleware ...$middlewares)
     {
-        $this->middlewares = $middlewares;
+        $this->middlewares = array_values($middlewares);
         $this->handler = $handler;
     }
 
