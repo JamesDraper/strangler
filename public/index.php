@@ -15,7 +15,7 @@ $middlewares = [
     //
 ];
 
-$pipelineHandler = new App\Http\Handler\PipelineHandler($handler, ...$middlewares);
+$pipelineHandler = new App\Http\Handler\PipelineHandler($passingHandler, ...$middlewares);
 
 $runner = new App\Http\Runner($pipelineHandler);
 $runner->run($request);
