@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Http\Handler\Passing\Transformer;
@@ -17,7 +18,7 @@ final class HostTransformerTest extends TestCase
     {
         $request = $this->createRequest('https://application.com/orders');
 
-        $transformed = (new HostTransformer('legacy.com'))->transform($request);
+        $transformed = new HostTransformer('legacy.com')->transform($request);
 
         $this->assertSame('https://legacy.com/orders', (string) $transformed->getUri());
     }
@@ -27,7 +28,7 @@ final class HostTransformerTest extends TestCase
     {
         $request = $this->createRequest('http://application.com:8080/orders');
 
-        $transformed = (new HostTransformer('legacy.com'))->transform($request);
+        $transformed = new HostTransformer('legacy.com')->transform($request);
 
         $this->assertSame('http://legacy.com:8080/orders', (string) $transformed->getUri());
     }
@@ -37,7 +38,7 @@ final class HostTransformerTest extends TestCase
     {
         $request = $this->createRequest('https://user:secret@application.com:8443/orders/42?expand=items#summary');
 
-        $transformed = (new HostTransformer('legacy.com'))->transform($request);
+        $transformed = new HostTransformer('legacy.com')->transform($request);
 
         $this->assertSame(
             'https://user:secret@legacy.com:8443/orders/42?expand=items#summary',
@@ -51,7 +52,7 @@ final class HostTransformerTest extends TestCase
         $request = $this->createRequest('https://application.com/orders', ['X-Request-Id' => 'abc-123'], 'POST');
         $request->getBody()->write('{"id":42}');
 
-        $transformed = (new HostTransformer('legacy.com'))->transform($request);
+        $transformed = new HostTransformer('legacy.com')->transform($request);
 
         $this->assertSame('https://legacy.com/orders', (string) $transformed->getUri());
         $this->assertSame('POST', $transformed->getMethod());

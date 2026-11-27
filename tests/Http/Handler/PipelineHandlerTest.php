@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Tests\Http\Handler;
@@ -151,10 +152,10 @@ final class PipelineHandlerTest extends MockeryTestCase
         $middleware
             ->expects()
             ->process($request, Mockery::on(
-                static fn (mixed $next): bool => $next instanceof Handler && $next !== $pipeline,
+                static fn(mixed $next): bool => $next instanceof Handler && $next !== $pipeline,
             ))
             ->andReturnUsing(
-                static fn (Request $request, Handler $next): Response => $next->handle($request),
+                static fn(Request $request, Handler $next): Response => $next->handle($request),
             );
 
         $pipeline->handle($request);
