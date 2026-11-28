@@ -14,10 +14,16 @@ Eventually, when the legacy app has nothing left to serve and can be removed.
 ```mermaid
 flowchart TB
     CLIENT["Client"]
-    PIPELINE_HANDLER["Pipeline Handler"]
-    MIDDLEWARE_1["Middleware 1"]
-    MIDDLEWARE_2["Middleware 2"]
-    PASSING_HANDLER["Passing Handler"]
+
+    subgraph STRANGLER["Strangler App"]
+        direction TB
+
+        PIPELINE_HANDLER["Pipeline Handler"]
+        MIDDLEWARE_1["Middleware 1"]
+        MIDDLEWARE_2["Middleware 2"]
+        PASSING_HANDLER["Passing Handler"]
+    end
+    
     LEGACY_SITE["Legacy Site"]
 
     CLIENT --> PIPELINE_HANDLER
